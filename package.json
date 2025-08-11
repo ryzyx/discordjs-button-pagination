@@ -1,14 +1,14 @@
 {
-  "name": "discordjs-button-pagination",
-  "version": "3.0.1",
-  "description": "A simple package for pagination using buttons introduced in discord.js v13.",
+  "name": "discordjs-button-pagination-v2",
+  "version": "4.0.2",
+  "description": "A simple package for pagination using buttons introduced in discord.js v13 that was updates to work with discord.js v14.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ryzyx/discordjs-button-pagination.git"
+    "url": "git+https://github.com/chillingcone426/discordjs-button-pagination.git"
   },
   "keywords": [
     "Discord",
@@ -19,13 +19,13 @@
     "discordjs",
     "discord.js"
   ],
-  "author": "Ryzyx",
+  "author": "thebeston123",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ryzyx/discordjs-button-pagination/issues"
+    "url": "https://github.com/chillingcone426/discordjs-button-pagination/issues"
   },
-  "homepage": "https://github.com/ryzyx/discordjs-button-pagination#readme",
+  "homepage": "https://github.com/chillingcone426/discordjs-button-pagination#readme",
   "dependencies": {
-    "discord.js": "^13.0.1"
+    "discord.js": "^14.11.0"
   }
 }

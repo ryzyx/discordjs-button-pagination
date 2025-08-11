@@ -2,29 +2,21 @@
 
 <div align="center">
   <p>
-    <a href="https://npmjs.com/package/discordjs-button-pagination
-/"><img src="https://nodei.co/npm/discordjs-button-pagination.png?downloads=true&stars=true" alt="NPM info" /></a>
+    <a href="https://www.npmjs.com/package/discordjs-button-pagination-v2/"><img src="https://nodei.co/npm/discordjs-button-pagination-v2.png?downloads=true&stars=true" alt="NPM info" /></a>
   </p>
 </div>
 
-# discordjs-button-pagination
+# discordjs-button-pagination-v2
 A simple package to paginate discord embeds via discord buttons introduced in [discord.js v13](https://github.com/discordjs/discord.js/tree/master).
 
 # Versions
 
-## `discordjs-button-pagination@interaction` [Default]
+## `discordjs-button-pagination-v2@interaction` [Default]
 for slash command interaction.
 
-## `discordjs-button-pagination@msg`
-for message command.
 # Installation
-For `message` event
-* `npm install discordjs-button-pagination@msg`
 
-For `interaction` event
-* `npm install discordjs-button-pagination@interaction`
-
-## Default command: `npm install discordjs-button-pagination` will install the **`interaction`** version
+### Default command: `npm install discordjs-button-pagination-v2`
 
 # Requirements
 Node.js 16.6.1 or newer is required along with Discord.js 13.0.0 or newer.
@@ -34,28 +26,28 @@ Node.js 16.6.1 or newer is required along with Discord.js 13.0.0 or newer.
 __Basic Bot Example__
 ```js
 // Import the discordjs-button-pagination package
-const paginationEmbed = require('discordjs-button-pagination');
+const paginationEmbed = require('discordjs-button-pagination-v2');
 
 // Use MessageEmbed to make pages
 // Keep in mind that Embeds should't have their footers set since the pagination method sets page info there
-const { MessageEmbed , MessageButton} = require('discord.js');
-const embed1 = new MessageEmbed()
+const { EmbedBuilder , ButtonBuilder, ButtonStyle} = require('discord.js');
+const embed1 = new EmbedBuilder()
                 .setTitle('First Page')
                 .setDescription('This is the first page');
 
-const embed2 = new MessageEmbed()
+const embed2 = new EmbedBuilder()
                 .setTitle('Second Page')
                 .setDescription('This is the second page');
 
-const button1 = new MessageButton()
+const button1 = new ButtonBuilder()
                 .setCustomId('previousbtn')
                 .setLabel('Previous')
-                .setStyle('DANGER');
+                .setStyle(ButtonStyle.Danger);
 
-const button2 = new MessageButton()
+const button2 = new ButtonBuilder()
                 .setCustomId('nextbtn')
                 .setLabel('Next')
-                .setStyle('SUCCESS');
+                .setStyle(ButtonStyle.Success);
 
 // Create an array of embeds
 pages = [
@@ -81,6 +73,7 @@ paginationEmbed(interaction, pages, buttonList, timeout);
 
 # Note
 This will not work with buttons whose style is set as 'LINK' as they do not trigger an interaction event. The buttons will auto disable once the the collector ends after the timeout.
+You must use the following custom ids for it to work. "previousbtn" and "nextbtn"
 ## The collector timer resets after receiving a button interaction.
 
 # Preview
@@ -103,5 +96,5 @@ Disabled Buttons after collector end
 
 
 
-### For any issues or suggestions, kindly open an issue/pull request on the [**GitHub Repository**](https://github.com/ryzyx/discordjs-button-pagination)
+### For any issues or suggestions, kindly open an issue/pull request on the [**GitHub Repository**](https://github.com/chillingcone426/discordjs-button-pagination)
 
